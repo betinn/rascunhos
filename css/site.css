@@ -920,28 +920,43 @@ button {
 
 /* ---- Cena do ELO: um dia com a Lia ------------------------------------------------- */
 .cena-elo {
-  --e-fundo: #1f1411;
-  --e-sup: #2f221e;
-  --e-sup-forte: #3a2b26;
-  --e-fio: #45342f;
-  --e-fio-forte: #5c4840;
-  --e-tinta: #f2e9d8;
-  --e-tinta-suave: #d6c1b0;
-  --e-tinta-fraca: #b79f90;
-  --e-vinho: #d48995;
-  --e-vinho-tinta: #2f1117;
-  --e-vinho-escuro: #471d26;
-  --e-ok: #508f75;
-  --e-ok-fundo: #1a3228;
-  --e-ok-tinta: #a4d2bd;
+  /* Paleta B2 "Pomar aceso" do design system do ELO, no tema escuro (rampa mata). */
+  --e-fundo: #0a1512;
+  --e-sup: #13231e;
+  --e-sup-forte: #1c2f29;
+  --e-flutuante: #182b25;
+  --e-fio: #233a32;
+  --e-fio-forte: #3b5248;
+  --e-tinta: #f2f8e8;
+  --e-tinta-suave: #c9d6ce;
+  --e-tinta-fraca: #a3b5ab;
+  --e-tinta-legenda: #7f958b;
+  --e-marca: #ff7fa8;
+  --e-primaria: #cf1655;
+  --e-sobre-primaria: #fff;
+  --e-primaria-suave: #3d1226;
+  --e-ativo: #c6f24e;
+  --e-sobre-ativo: #0a3a30;
+  --e-confirmado: #c6f24e;
+  --e-ok: #6fddb6;
+  --e-ok-fundo: #0f4a3a;
+  --e-ok-tinta: #9fe8cf;
+  --e-bloco-1: #ff7a3d;
+  --e-sobre-bloco-1: #3b1400;
+  --e-bloco-2: #6c47ff;
+  --e-sobre-bloco-2: #fff;
+  --e-bloco-3: #ffd233;
+  --e-sobre-bloco-3: #3d2e00;
+  --e-bloco-4: #ff7fa8;
+  --e-sobre-bloco-4: #4a0a22;
   --lia: #2f8c84;
   --lia-claro: #b0ded7;
   --lia-brilho: #7fc6bc;
   --lia-escuro: #0a2221;
   --lia-borda: #184845;
-  --lia-faisca: #e2ce80;
+  --lia-faisca: #ffd233;
   --lia-rosto: #0a2221;
-  --lia-bochecha: #d48995;
+  --lia-bochecha: #ff7fa8;
   --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
   background: var(--e-fundo);
@@ -972,7 +987,7 @@ button {
 .elo-marca {
   font-weight: 600;
   letter-spacing: 0.22em;
-  color: #fdfbf7;
+  color: var(--e-marca);
 }
 .elo-titulo {
   font-size: 1.3em;
@@ -981,9 +996,10 @@ button {
   margin-left: auto;
   padding: 0.25em 0.8em;
   border-radius: 999px;
-  border: 1px solid var(--e-fio-forte);
+  background: var(--e-ativo);
   font-size: 0.78em;
-  color: var(--e-tinta-suave);
+  font-weight: 500;
+  color: var(--e-sobre-ativo);
 }
 
 /* O dia: as horas e a trilha dos agendamentos. */
@@ -993,7 +1009,7 @@ button {
   display: grid;
   grid-template-columns: 2.6em minmax(0, 1fr);
   padding: 0.9em 0.8em 0.8em 0.2em;
-  border-radius: 14px;
+  border-radius: 20px;
   border: 1px solid var(--e-fio);
   background: var(--e-sup);
 }
@@ -1001,7 +1017,7 @@ button {
   display: flex;
   flex-direction: column;
   font-size: 0.66em;
-  color: #937a6d;
+  color: var(--e-tinta-legenda);
 }
 .elo-horas span {
   flex: 1;
@@ -1024,12 +1040,12 @@ button {
   flex-direction: column;
   justify-content: center;
   padding: 0 0.7em;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 0.74em;
   line-height: 1.2;
 }
 .elo-ag {
-  border-left: 3px solid #80836d;
+  border-left: 3px solid var(--e-confirmado);
   background: var(--e-sup-forte);
   transition: border-color 0.4s, background 0.4s;
 }
@@ -1075,13 +1091,13 @@ button {
 .elo-livre {
   align-items: center;
   border: 1px dashed var(--e-fio-forte);
-  color: #937a6d;
+  color: var(--e-tinta-legenda);
 }
 .elo-bloqueio {
   align-items: center;
   gap: 0.2em;
   border: 1px solid var(--e-fio-forte);
-  background: repeating-linear-gradient(-45deg, rgb(214 193 176 / 0.1) 0 6px, transparent 6px 12px), var(--e-sup);
+  background: repeating-linear-gradient(-45deg, rgb(163 181 171 / 0.1) 0 6px, transparent 6px 12px), var(--e-sup);
   color: var(--e-tinta-suave);
   opacity: 0;
 }
@@ -1145,7 +1161,7 @@ button {
   overflow: hidden;
   border-radius: 20px 20px 0 0;
   border-top: 1px solid var(--lia-borda);
-  background: #1a1513;
+  background: var(--e-flutuante);
   box-shadow: 0 -18px 50px rgb(0 0 0 / 0.5);
   visibility: hidden;
 }
@@ -1171,7 +1187,7 @@ button {
 .elo-aurora i:last-child {
   top: 20%;
   right: -25%;
-  background: radial-gradient(circle, rgb(226 206 128 / 0.12), transparent 65%);
+  background: radial-gradient(circle, rgb(255 210 51 / 0.1), transparent 65%);
   animation-name: lia-deriva-b;
   animation-duration: 11s;
 }
@@ -1261,7 +1277,7 @@ button {
   max-width: 82%;
   padding: 0.6em 0.9em;
   border-radius: 14px 14px 4px 14px;
-  background: var(--e-vinho-escuro);
+  background: var(--e-primaria-suave);
 }
 .elo-ela {
   flex-direction: column;
@@ -1324,18 +1340,27 @@ button {
 .elo-numeros li:nth-child(2) { animation-delay: 0.37s; }
 .elo-numeros li:nth-child(3) { animation-delay: 0.49s; }
 .elo-numeros li:nth-child(4) { animation-delay: 0.61s; }
+/* Cada número do mês num bloco de cor cheia da B2: tangerina, violeta, amarelo e rosa. */
 .elo-numeros b {
+  display: inline-block;
+  margin-right: 0.25em;
+  padding: 0.05em 0.55em;
+  border-radius: 999px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--e-tinta);
+  background: var(--e-bloco-1);
+  color: var(--e-sobre-bloco-1);
 }
+.elo-numeros li:nth-child(2) b { background: var(--e-bloco-2); color: var(--e-sobre-bloco-2); }
+.elo-numeros li:nth-child(3) b { background: var(--e-bloco-3); color: var(--e-sobre-bloco-3); }
+.elo-numeros li:nth-child(4) b { background: var(--e-bloco-4); color: var(--e-sobre-bloco-4); }
 
 /* O cartão da prévia: nasce com o brilho da Lia, e nada muda antes do toque. */
 .elo-cartao {
   flex-direction: column;
   gap: 0.6em;
   padding: 0.85em 0.95em;
-  border-radius: 14px;
+  border-radius: 20px;
   border: 1px solid var(--e-fio-forte);
   background: var(--e-sup);
 }
@@ -1462,8 +1487,8 @@ button {
   white-space: nowrap;
 }
 .elo-sim {
-  background: var(--e-vinho);
-  color: var(--e-vinho-tinta);
+  background: var(--e-primaria);
+  color: var(--e-sobre-primaria);
   transition: opacity 0.2s;
 }
 .elo-sim.fazendo {
@@ -1534,7 +1559,7 @@ button {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #937a6d;
+  color: var(--e-tinta-legenda);
   pointer-events: none;
 }
 .elo-enviar {
@@ -1652,7 +1677,7 @@ button {
 .lia-digito { fill: var(--e-tinta); font: 600 8px/1 sans-serif; font-variant-numeric: tabular-nums; text-anchor: middle; }
 .lia-svg .lia-m-borda { fill: var(--e-sup); stroke: var(--lia-brilho); stroke-width: 1; stroke-dasharray: 100; }
 .lia-m-l { fill: var(--e-fio-forte); }
-.lia-m-b { fill: var(--e-vinho); }
+.lia-m-b { fill: var(--e-marca); }
 .lia-svg .lia-trilho { fill: var(--lia-escuro); stroke: var(--lia-borda); stroke-width: 0.4; }
 .lia-svg .lia-enche { fill: var(--lia-brilho); transform-origin: 0% 50%; }
 .lia-enche.lia-e2 { fill: var(--lia-faisca); }

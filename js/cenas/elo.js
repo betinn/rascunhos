@@ -110,8 +110,8 @@ const ETAPAS = [
   [T.resposta3 + 1.2, 'repouso', 'Peça do seu jeito'],
 ];
 
-// As cores da magia: o verde-água da Lia, o mel da faísca e o vinho do ELO.
-const MAGIA = ['#7fc6bc', '#e2ce80', '#b0ded7', '#d48995'];
+// As cores da magia: o verde-água da Lia, a faísca amarela, a lima e o rosa da B2 do ELO.
+const MAGIA = ['#7fc6bc', '#ffd233', '#c6f24e', '#ff7fa8'];
 
 const lim = (u) => (u < 0 ? 0 : u > 1 ? 1 : u);
 const trecho = (t, [a, b]) => lim((t - a) / (b - a));
