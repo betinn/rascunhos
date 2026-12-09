@@ -98,7 +98,7 @@ export function cenaFerramentas(tela) {
   tela.classList.add('cena-ferramentas');
   tela.innerHTML = `
     <div class="calc" aria-hidden="true">
-      <div class="calc-topo"><span class="calc-exemplo">Exemplo</span><span class="calc-site">uma conta CLT x PJ simplificada</span></div>
+      <div class="calc-topo"><span class="calc-exemplo">Exemplo</span><span class="calc-site">qual paga mais, CLT ou PJ</span></div>
       <div class="calc-visor">
         <span class="calc-rotulo">Proposta PJ, por mês</span>
         <span class="calc-valor"><small>R$</small><span class="calc-pj"></span><b class="calc-cursor"></b></span>
@@ -141,7 +141,7 @@ export function cenaFerramentas(tela) {
     const d = ano - CLT_ANO;
     const lado = !mes ? 'vazio' : Math.abs(d) < 1500 ? 'empate' : d > 0 ? 'pj' : 'clt';
     veredito.dataset.lado = lado;
-    quem.textContent = { vazio: 'Quanto oferecem de PJ?', empate: 'Quase empate:', pj: 'PJ rende', clt: 'A CLT rende' }[lado];
+    quem.textContent = { vazio: 'Digite a proposta PJ', empate: 'Quase empate:', pj: 'PJ rende', clt: 'A CLT rende' }[lado];
     dif(lado === 'vazio' || lado === 'empate' ? 0 : Math.abs(d) / 1000);
     // A resposta assenta de novo só quando muda de lado.
     if (lado !== ultimoVeredito) {
