@@ -29,18 +29,18 @@
 const FERRAMENTAS = [
   {
     titulo: 'Vale mais CLT ou PJ?',
-    texto: 'Compara a proposta PJ com o salário CLT no ano, com 13º, férias, FGTS e impostos dos dois lados.',
-    noAr: false,
+    texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
+    noAr: true,
   },
   {
     titulo: 'Quanto custa ser MEI?',
-    texto: 'O DAS de cada mês, o limite do ano proporcional ao mês de abertura e o que muda se passar dele.',
-    noAr: false,
+    texto: 'O DAS da sua atividade, quanto ainda dá para faturar no ano, com o limite proporcional, e o que acontece se passar. Os vencimentos vão para a sua agenda.',
+    noAr: true,
   },
   {
     titulo: 'Quanto cobrar pelo meu freela?',
-    texto: 'Parte do que você quer no bolso e devolve o valor da hora, com impostos, custos e férias na conta.',
-    noAr: false,
+    texto: 'Parte do que você quer que sobre no mês e devolve o preço da hora, do dia e do projeto, com imposto, custos, férias e as horas que ninguém paga. Também em dólar e euro.',
+    noAr: true,
   },
 ];
 const ferramentasEmBreve = FERRAMENTAS.filter((f) => !f.noAr).length;
