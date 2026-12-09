@@ -1,6 +1,7 @@
 // Ferramentas: uma calculadora rabiscada faz uma conta CLT x PJ em miniatura. As teclas afundam e
-// voltam, os números rolam até o valor novo e as barras assentam no lugar. Sozinha, ela digita
-// propostas de exemplo; quem toca nas teclas assume a conta por uns segundos.
+// voltam, cada dígito novo sobe para o lugar do velho, e só quando o número assenta as barras e a
+// resposta mudam. Sozinha, ela digita propostas de exemplo; quem toca nas teclas assume a conta, e
+// o link "Fazer a minha conta" leva o número digitado para a calculadora de verdade.
 //
 // A conta é de enfeite, simplificada de propósito (a de verdade está em tools.rascunhos.app):
 //   CLT: salário bruto de R$ 6.000, 13,33 salários no ano (13º e 1/3 de férias), cerca de 78% no
@@ -15,29 +16,64 @@ const ESCALA = 140000; // o ano que enche a barra
 const TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '00', '⌫'];
 const DEMO = ['9500', '5800', '12000', '7500'];
 const MAX_DIGITOS = 5;
+const ASSENTAR = 450; // ms entre a última tecla e a conta aparecer: o tempo de o número parar
+// A calculadora de verdade lê o fragmento: valores em reais, número simples (contrato da /clt-x-pj/).
+const minhaConta = (mes) => `https://tools.rascunhos.app/clt-x-pj/#clt=${CLT_BRUTO}${mes ? `&pj=${mes}` : ''}`;
 
-/** Um contador de rodinhas: cada casa é uma fita com vazio e 0 a 9, que rola até o dígito. */
-function rodinhas(el, casas, { pontos = true } = {}) {
-  const fita = '<span class="roda-fita"><i></i>' + '0123456789'.split('').map((d) => `<i>${d}</i>`).join('') + '</span>';
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+const SUBIDA = { duration: 300, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.08)', fill: 'both' };
+
+/**
+ * Um contador de casas. Quando uma casa muda, o dígito velho sai por cima e o novo entra por
+ * baixo (ou o contrário, se o número diminuiu), um de cada vez, dentro de uma máscara.
+ */
+function contador(el, casas, { pontos = true } = {}) {
   el.classList.add('roda');
   el.innerHTML = Array.from({ length: casas }, (_, k) => {
     const resto = casas - k - 1;
     const ponto = pontos && resto > 0 && resto % 3 === 0 ? `<span class="roda-ponto" data-casa="${k}">.</span>` : '';
-    return `<span class="roda-casa">${fita}</span>${ponto}`;
+    return `<span class="roda-casa vazia"><span class="roda-dig"></span></span>${ponto}`;
   }).join('');
   const lista = [...el.querySelectorAll('.roda-casa')];
   const separadores = [...el.querySelectorAll('.roda-ponto')];
-  lista.forEach((c, k) => c.style.setProperty('--atraso', `${(casas - 1 - k) * 35}ms`));
+  let atual = ' '.repeat(casas);
+  let valor = 0;
+
+  function trocar(casa, ch, sobe, atraso) {
+    for (const velho of [...casa.children].slice(0, -1)) velho.remove(); // uma troca por vez
+    const velho = casa.lastElementChild;
+    velho.getAnimations().forEach((a) => a.cancel());
+    const novo = document.createElement('span');
+    novo.className = 'roda-dig';
+    novo.textContent = ch.trim();
+    casa.append(novo);
+    if (reduzido.matches || !velho.textContent) {
+      velho.remove();
+      return;
+    }
+    velho.classList.add('saindo');
+    const d = sobe ? 1 : -1;
+    const opcoes = { ...SUBIDA, delay: atraso };
+    velho.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * d}%)` }], opcoes).finished.then(
+      () => velho.remove(),
+      () => {},
+    );
+    novo.animate([{ transform: `translateY(${100 * d}%)` }, { transform: 'translateY(0)' }], opcoes);
+  }
+
   return (n) => {
-    const s = String(Math.max(0, Math.round(n)));
-    const cheio = s.padStart(casas, ' ').slice(-casas);
-    lista.forEach((c, k) => {
-      const ch = cheio[k];
-      const pos = ch === ' ' ? 0 : +ch + 1;
-      c.style.setProperty('--pos', pos);
-      c.classList.toggle('vazia', ch === ' ' && k < casas - 1);
-    });
+    n = Math.max(0, Math.round(n));
+    const cheio = String(n).padStart(casas, ' ').slice(-casas);
+    const sobe = n >= valor;
+    let ordem = 0;
+    for (let k = casas - 1; k >= 0; k--) {
+      const casa = lista[k];
+      casa.classList.toggle('vazia', cheio[k] === ' ' && k < casas - 1);
+      if (cheio[k] !== atual[k]) trocar(casa, cheio[k], sobe, ordem++ * 45);
+    }
     for (const p of separadores) p.classList.toggle('vazia', cheio[+p.dataset.casa] === ' ');
+    atual = cheio;
+    valor = n;
   };
 }
 
@@ -45,7 +81,7 @@ export function cenaFerramentas(tela) {
   tela.classList.add('cena-ferramentas');
   tela.innerHTML = `
     <div class="calc" aria-hidden="true">
-      <div class="calc-topo"><span class="calc-site">conta de exemplo</span><span class="calc-selo">CLT x PJ</span></div>
+      <div class="calc-topo"><span class="calc-exemplo">Exemplo</span><span class="calc-site">uma conta CLT x PJ simplificada</span></div>
       <div class="calc-visor">
         <span class="calc-rotulo">Proposta PJ, por mês</span>
         <span class="calc-valor"><small>R$</small><span class="calc-pj"></span><b class="calc-cursor"></b></span>
@@ -55,31 +91,33 @@ export function cenaFerramentas(tela) {
         <div class="calc-barra" data-lado="pj"><span>PJ</span><b class="calc-trilho"><i></i><s class="calc-empate"></s></b><em class="calc-pj-ano"></em></div>
       </div>
       <p class="calc-veredito"><span class="calc-quem"></span> <span class="calc-dif-linha">R$ <span class="calc-dif"></span> mil a mais por ano</span></p>
+      <a class="calc-ir" href="${minhaConta(0)}" data-app="ferramentas" tabindex="-1">Fazer a minha conta <span>→</span></a>
       <div class="calc-teclado">
         ${TECLAS.map((t, k) => `<span class="calc-tecla" data-tecla="${t}" style="--torto:${((k * 37) % 7) - 3}deg">${t}</span>`).join('')}
       </div>
     </div>`;
   const calc = tela.firstElementChild;
   const $ = (s) => calc.querySelector(s);
-  const pj = rodinhas($('.calc-pj'), MAX_DIGITOS);
-  const dif = rodinhas($('.calc-dif'), 3, { pontos: false });
+  const pj = contador($('.calc-pj'), MAX_DIGITOS);
+  const dif = contador($('.calc-dif'), 3, { pontos: false });
   const barraClt = $('[data-lado="clt"] i');
   const barraPj = $('[data-lado="pj"] i');
   const pjAnoTexto = $('.calc-pj-ano');
   const quem = $('.calc-quem');
   const veredito = $('.calc-veredito');
+  const ir = $('.calc-ir');
   const teclas = new Map([...calc.querySelectorAll('.calc-tecla')].map((el) => [el.dataset.tecla, el]));
   $('.calc-empate').style.setProperty('--x', CLT_ANO / ESCALA);
   barraClt.style.setProperty('--x', CLT_ANO / ESCALA);
 
   let digitos = '';
   let ultimoVeredito = '';
+  let espera = 0;
 
-  /** conta = false: só o visor anda (a demo ainda está digitando); barras e veredito esperam. */
-  function mostrar(conta = true) {
+  /** As barras e a resposta, para o número que está no visor. */
+  function contar() {
+    calc.classList.remove('contando');
     const mes = +digitos || 0;
-    pj(mes);
-    if (!conta) return;
     const ano = pjAno(mes);
     barraPj.style.setProperty('--x', Math.min(1, ano / ESCALA));
     pjAnoTexto.textContent = mes ? `R$ ${Math.round(ano / 1000)} mil no ano` : 'digite a proposta';
@@ -88,13 +126,23 @@ export function cenaFerramentas(tela) {
     veredito.dataset.lado = lado;
     quem.textContent = { vazio: 'Quanto oferecem de PJ?', empate: 'Quase empate:', pj: 'PJ rende', clt: 'A CLT rende' }[lado];
     dif(lado === 'vazio' || lado === 'empate' ? 0 : Math.abs(d) / 1000);
-    // O veredito assenta de novo só quando muda de lado.
+    // A resposta assenta de novo só quando muda de lado.
     if (lado !== ultimoVeredito) {
       ultimoVeredito = lado;
       veredito.classList.remove('assenta');
       void veredito.offsetWidth;
       veredito.classList.add('assenta');
     }
+  }
+
+  /** O visor anda na hora; a conta espera o número parar (conta = false: a demo ainda digita). */
+  function mostrar(conta = true) {
+    const mes = +digitos || 0;
+    pj(mes);
+    ir.href = minhaConta(mes);
+    clearTimeout(espera);
+    calc.classList.add('contando');
+    if (conta) espera = setTimeout(contar, reduzido.matches ? 0 : ASSENTAR);
   }
 
   function apertar(t, conta = true) {
@@ -110,14 +158,14 @@ export function cenaFerramentas(tela) {
     mostrar(conta);
   }
 
-  // O roteiro de quem ninguém está mexendo: apaga, digita a próxima proposta e espera.
+  // O roteiro de quando ninguém está mexendo: apaga, digita a próxima proposta e espera.
   let demo = 0;
   let fila = [];
-  let espera = 0.8;
-  let parada = 0; // segundos sem demo depois de um toque de verdade (20 s após o último)
+  let pausa = 0.8;
+  let parada = 0; // segundos sem demo depois de um toque de verdade
   function proximaProposta() {
     const alvo = DEMO[demo++ % DEMO.length];
-    fila = [...Array(digitos.length).fill(['⌫', 0.07]), ...alvo.split('').map((c) => [c, 0.22])];
+    fila = [...Array(digitos.length).fill(['⌫', 0.09]), ...alvo.split('').map((c) => [c, 0.26])];
   }
 
   calc.addEventListener('pointerdown', (e) => {
@@ -130,30 +178,34 @@ export function cenaFerramentas(tela) {
     apertar(el.dataset.tecla);
   });
 
+  digitos = DEMO[demo++];
   mostrar();
+  contar();
+  pausa = 3;
   return {
     medir() {},
     quadro(dt) {
       if (parada > 0) {
         parada -= dt;
-        if (parada <= 0) espera = 0.4;
+        if (parada <= 0) pausa = 0.4;
         return;
       }
-      espera -= dt;
-      if (espera > 0) return;
+      pausa -= dt;
+      if (pausa > 0) return;
       if (!fila.length) {
         proximaProposta();
-        espera = 0.1;
+        pausa = 0.1;
         return;
       }
-      const [t, pausa] = fila.shift();
+      const [t, p] = fila.shift();
       apertar(t, !fila.length); // a demo só mostra a conta com o número inteiro
-      espera = fila.length ? pausa : 3.4;
+      pausa = fila.length ? p : 3.6;
     },
     parado() {
       fila = [];
       digitos = DEMO[0];
-      mostrar();
+      mostrar(false);
+      contar();
     },
   };
 }

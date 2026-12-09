@@ -16,9 +16,11 @@
 // resumo      um parágrafo, mostrado quando a linha da app abre
 // nota        opcional: um aviso curto, como requisitos
 // botao       texto do botão
+// atalhos     opcional: links diretos no topo da linha aberta, lista de { texto, url }
 // detalhe     opcional: os exemplos, mostrados quando a linha abre
 //   titulo    título dos exemplos
-//   exemplos  lista de { titulo, texto }
+//   exemplos  lista de { titulo, texto }. Com url, o título vira link, e o texto termina
+//             com a ação (acao, como 'Fazer a foto 3x4') que leva ao mesmo lugar.
 //   comparacao  opcional, usada pela cena 'glowup': antes e depois com uma barra
 //     legenda   uma frase sobre a origem das fotos
 //     largura, altura  tamanho das imagens (todas iguais)
@@ -29,16 +31,22 @@
 const FERRAMENTAS = [
   {
     titulo: 'Vale mais CLT ou PJ?',
+    url: 'https://tools.rascunhos.app/clt-x-pj/',
+    acao: 'Fazer a conta',
     texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
     noAr: true,
   },
   {
     titulo: 'Quanto custa ser MEI?',
+    url: 'https://tools.rascunhos.app/mei/',
+    acao: 'Ver o custo do MEI',
     texto: 'O DAS da sua atividade, quanto ainda dá para faturar no ano, com o limite proporcional, e o que acontece se passar. Os vencimentos vão para a sua agenda.',
     noAr: true,
   },
   {
     titulo: 'Quanto cobrar pelo meu freela?',
+    url: 'https://tools.rascunhos.app/preco-de-freela/',
+    acao: 'Calcular o preço',
     texto: 'Parte do que você quer que sobre no mês e devolve o preço da hora, do dia e do projeto, com imposto, custos, férias e as horas que ninguém paga. Também em dólar e euro.',
     noAr: true,
   },
@@ -54,18 +62,21 @@ export const apps = [
     cena: 'glowup',
     cor: '#ffb877',
     corTinta: '#1a0f05',
-    genero: 'Editor de retoque de fotos',
+    genero: 'Editor de fotos e foto 3x4 para documento',
     linha: 'Roda inteiro no navegador. Nada sai do seu aparelho. Nem um pixel.',
     resumo:
       'Pincéis, ajustes, filtros e exportação em resolução total, tudo na GPU do seu aparelho. Sem backend, sem API, sem upload. A original fica intacta, e cada edição pode ser desfeita. E ele faz a foto 3x4 de documento, com fundo branco e folha pronta para imprimir.',
     botao: 'Abrir o GlowUp',
+    atalhos: [{ texto: 'Fazer a foto 3x4', url: 'https://glowup.rascunhos.app/3x4' }],
     detalhe: {
       titulo: 'Uma luz na foto, sem sair do aparelho',
       exemplos: [
         {
           titulo: 'Foto 3x4',
           texto:
-            'Foto de documento no celular: fundo branco, rosto no lugar e folha 10x15 pronta para imprimir. Também 5x7, 2x2 dos EUA e 35x45 do visto Schengen. <a href="https://glowup.rascunhos.app/3x4" data-app="glowup">Fazer a foto 3x4</a>',
+            'Foto de documento no celular: fundo branco, rosto no lugar e folha 10x15 pronta para imprimir. Também 5x7, 2x2 dos EUA e 35x45 do visto Schengen.',
+          url: 'https://glowup.rascunhos.app/3x4',
+          acao: 'Fazer a foto 3x4',
         },
         {
           titulo: 'Pele',
@@ -310,9 +321,12 @@ export const apps = [
           ? 'Em obra: as marcadas com "em breve" ainda não calculam e entram no ar logo.'
           : '',
     botao: 'Abrir as ferramentas',
+    atalhos: FERRAMENTAS.filter((f) => f.noAr).map((f) => ({ texto: f.titulo, url: f.url })),
     detalhe: {
       titulo: 'Três perguntas, uma resposta cada',
-      exemplos: FERRAMENTAS.map((f) => ({ titulo: f.titulo, texto: f.noAr ? f.texto : `Em breve. ${f.texto}` })),
+      exemplos: FERRAMENTAS.map((f) =>
+        f.noAr ? { titulo: f.titulo, texto: f.texto, url: f.url, acao: f.acao } : { titulo: f.titulo, texto: `Em breve. ${f.texto}` },
+      ),
     },
   },
 ];
