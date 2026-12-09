@@ -1,17 +1,32 @@
 // Ferramentas: uma calculadora rabiscada faz uma conta CLT x PJ em miniatura. As teclas afundam e
 // voltam, cada dígito novo sobe para o lugar do velho, e só quando o número assenta as barras e a
-// resposta mudam. Sozinha, ela digita propostas de exemplo; quem toca nas teclas assume a conta, e
+// resposta mudam. Sozinha, ela digita propostas de exemplo; quem toca nas teclas (ou digita no teclado do computador) assume a conta, e
 // o link "Fazer a minha conta" leva o número digitado para a calculadora de verdade.
 //
-// A conta é de enfeite, simplificada de propósito (a de verdade está em tools.rascunhos.app):
-//   CLT: salário bruto de R$ 6.000, 13,33 salários no ano (13º e 1/3 de férias), cerca de 78% no
-//        bolso depois de INSS e IR, mais 8% de FGTS.  6.000 × 13,33 × (0,78 + 0,08) ≈ R$ 68,8 mil.
-//   PJ:  11 meses faturados (um de folga sem receber), cerca de 83% no bolso depois de imposto e
-//        contador.  9.500 × 11 × 0,83 ≈ R$ 86,7 mil.  Empata perto de R$ 7.500 por mês.
+// A conta é a mesma da calculadora de verdade (tools.rascunhos.app/clt-x-pj), com os padrões dela
+// (PJ no Simples, anexo III com fator R, 30 dias de folga sem receber, contador padrão), tirada de
+// clt-x-pj/conta.js do repositório tools em 2026-12-09:
+//   CLT: salário de R$ 6.000  →  contaClt(...).total = R$ 72.121 no ano (com 13º, férias e FGTS).
+//   PJ:  contaPj({ valor }).bolso nos pontos da tabela abaixo; entre eles, uma reta.
+// Assim, o número que a cena mostra é o mesmo que a pessoa vê ao tocar em "Fazer a minha conta".
+// Se a tabela fiscal do tools mudar, refaça estes números.
 
 const CLT_BRUTO = 6000;
-const CLT_ANO = CLT_BRUTO * (40 / 3) * (0.78 + 0.08);
-const pjAno = (mes) => mes * 11 * 0.83;
+const CLT_ANO = 72121;
+const PJ_BOLSO = [
+  [0, 0], [1000, 4600], [3000, 25280], [5000, 45960], [7000, 66408], [8000, 76409], [9500, 91411],
+  [12000, 116414], [15000, 146417], [20000, 193767], [30000, 276922], [50000, 450232], [100000, 874131],
+];
+function pjAno(mes) {
+  for (let k = 1; k < PJ_BOLSO.length; k++) {
+    const [x1, y1] = PJ_BOLSO[k];
+    if (mes <= x1) {
+      const [x0, y0] = PJ_BOLSO[k - 1];
+      return y0 + ((mes - x0) / (x1 - x0)) * (y1 - y0);
+    }
+  }
+  return PJ_BOLSO.at(-1)[1];
+}
 const ESCALA = 140000; // o ano que enche a barra
 const TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '00', '⌫'];
 const DEMO = ['9500', '5800', '12000', '7500'];
@@ -21,7 +36,7 @@ const ASSENTAR = 450; // ms entre a última tecla e a conta aparecer: o tempo de
 const minhaConta = (mes) => `https://tools.rascunhos.app/clt-x-pj/#clt=${CLT_BRUTO}${mes ? `&pj=${mes}` : ''}`;
 
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-const SUBIDA = { duration: 300, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.08)', fill: 'both' };
+const SUBIDA = { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.08)', fill: 'both' };
 
 /**
  * Um contador de casas. Quando uma casa muda, o dígito velho sai por cima e o novo entra por
@@ -54,11 +69,11 @@ function contador(el, casas, { pontos = true } = {}) {
     velho.classList.add('saindo');
     const d = sobe ? 1 : -1;
     const opcoes = { ...SUBIDA, delay: atraso };
-    velho.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * d}%)` }], opcoes).finished.then(
+    velho.animate([{ transform: 'translateY(0)', opacity: 1 }, { opacity: 0, offset: 0.55 }, { transform: `translateY(${-100 * d}%)`, opacity: 0 }], opcoes).finished.then(
       () => velho.remove(),
       () => {},
     );
-    novo.animate([{ transform: `translateY(${100 * d}%)` }, { transform: 'translateY(0)' }], opcoes);
+    novo.animate([{ transform: `translateY(${100 * d}%)`, opacity: 0 }, { opacity: 1, offset: 0.45 }, { transform: 'translateY(0)', opacity: 1 }], opcoes);
   }
 
   return (n) => {
@@ -172,10 +187,29 @@ export function cenaFerramentas(tela) {
     const el = e.target.closest('.calc-tecla');
     if (!el) return;
     e.preventDefault();
+    tocar(el.dataset.tecla);
+  });
+
+  /** A cena está à vista: na janela do computador ou na linha aberta do celular. */
+  const aVista = () => {
+    if (getComputedStyle(tela).visibility !== 'visible' || !tela.offsetParent) return false;
+    if (tela.closest('.linha:not(.aberta)')) return false; // celular: só na linha aberta
+    const r = tela.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  };
+  function tocar(t) {
     if (parada <= 0) digitos = ''; // a pessoa começa do zero
     parada = 20;
     fila = [];
-    apertar(el.dataset.tecla);
+    apertar(t);
+  }
+  // O teclado do computador também digita, enquanto a cena está à vista.
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const t = /^[0-9]$/.test(e.key) ? e.key : e.key === 'Backspace' ? '⌫' : null;
+    if (!t || !aVista()) return;
+    e.preventDefault();
+    tocar(t);
   });
 
   digitos = DEMO[demo++];

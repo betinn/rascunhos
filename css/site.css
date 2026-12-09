@@ -2097,7 +2097,9 @@ html:not(.js) .janela {
 /* A resposta grande, que assenta no lugar quando muda de lado. */
 .calc-veredito {
   margin: 0;
-  font-size: min(5.4cqw, 4cqh, 1.4rem);
+  overflow: hidden;
+  white-space: nowrap; /* uma linha só: o teclado embaixo não pula enquanto se digita */
+  font-size: min(4.7cqw, 4cqh, 1.4rem);
   font-weight: 600;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
