@@ -469,6 +469,14 @@ button {
   line-height: 1.45;
   color: var(--texto-2);
 }
+.exemplos p a {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--cor-app);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
 
 /* ---- A janela: a app em destaque, viva ------------------------------------------- */
 .janela {

@@ -75,9 +75,11 @@ export function cenaFerramentas(tela) {
   let digitos = '';
   let ultimoVeredito = '';
 
-  function mostrar() {
+  /** conta = false: só o visor anda (a demo ainda está digitando); barras e veredito esperam. */
+  function mostrar(conta = true) {
     const mes = +digitos || 0;
     pj(mes);
+    if (!conta) return;
     const ano = pjAno(mes);
     barraPj.style.setProperty('--x', Math.min(1, ano / ESCALA));
     pjAnoTexto.textContent = mes ? `R$ ${Math.round(ano / 1000)} mil no ano` : 'digite a proposta';
@@ -95,7 +97,7 @@ export function cenaFerramentas(tela) {
     }
   }
 
-  function apertar(t) {
+  function apertar(t, conta = true) {
     const el = teclas.get(t);
     if (el) {
       el.classList.remove('afunda');
@@ -105,7 +107,7 @@ export function cenaFerramentas(tela) {
     }
     if (t === '⌫') digitos = digitos.slice(0, -1);
     else if (digitos.length < MAX_DIGITOS) digitos = (digitos + t).replace(/^0+/, '').slice(0, MAX_DIGITOS);
-    mostrar();
+    mostrar(conta);
   }
 
   // O roteiro de quem ninguém está mexendo: apaga, digita a próxima proposta e espera.
@@ -145,7 +147,7 @@ export function cenaFerramentas(tela) {
         return;
       }
       const [t, pausa] = fila.shift();
-      apertar(t);
+      apertar(t, !fila.length); // a demo só mostra a conta com o número inteiro
       espera = fila.length ? pausa : 3.4;
     },
     parado() {
