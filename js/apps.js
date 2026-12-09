@@ -57,11 +57,16 @@ export const apps = [
     genero: 'Editor de retoque de fotos',
     linha: 'Roda inteiro no navegador. Nada sai do seu aparelho. Nem um pixel.',
     resumo:
-      'Pincéis, ajustes, filtros e exportação em resolução total, tudo na GPU do seu aparelho. Sem backend, sem API, sem upload. A original fica intacta, e cada edição pode ser desfeita.',
+      'Pincéis, ajustes, filtros e exportação em resolução total, tudo na GPU do seu aparelho. Sem backend, sem API, sem upload. A original fica intacta, e cada edição pode ser desfeita. E ele faz a foto 3x4 de documento, com fundo branco e folha pronta para imprimir.',
     botao: 'Abrir o GlowUp',
     detalhe: {
       titulo: 'Uma luz na foto, sem sair do aparelho',
       exemplos: [
+        {
+          titulo: 'Foto 3x4',
+          texto:
+            'Foto de documento no celular: fundo branco, rosto no lugar e folha 10x15 pronta para imprimir. Também 5x7, 2x2 dos EUA e 35x45 do visto Schengen. <a href="https://glowup.rascunhos.app/3x4" data-app="glowup">Fazer a foto 3x4</a>',
+        },
         {
           titulo: 'Pele',
           texto: 'No Automático, as manchas somem uma a uma. Também suaviza, tira olheira e acerta o tom.',
