@@ -35,7 +35,7 @@ function htmlAtalhos(a) {
   const vis = a.atalhosVisiveis ?? a.atalhos.length;
   const resto = a.atalhos.length - vis;
   const itens = a.atalhos
-    .map((x, n) => `<li${n >= vis ? ' hidden' : ''}><a href="${x.url}" data-app="${a.id}">${x.texto} ${seta}</a></li>`)
+    .map((x, n) => `<li${n >= vis ? ' hidden' : ''}><a href="${x.url}" data-app="${a.id}"><span class="atalho-nome">${x.texto}${x.apoio ? `<small>${x.apoio}</small>` : ''}</span> ${seta}</a></li>`)
     .join('');
   const mais =
     resto > 0

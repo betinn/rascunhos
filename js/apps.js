@@ -16,7 +16,8 @@
 // resumo      um parágrafo, mostrado quando a linha da app abre
 // nota        opcional: um aviso curto, como requisitos
 // botao       texto do botão
-// atalhos     opcional: links diretos no topo da linha aberta, lista de { texto, url }
+// atalhos     opcional: links diretos no topo da linha aberta, lista de { texto, url },
+//             com apoio opcional: uma frase curta sob o nome
 // atalhosVisiveis  opcional: quantos atalhos aparecem; os outros ficam atrás de "Mais N"
 // atalhosExtras    opcional: links menores sob os atalhos, lista de { texto, url }
 // detalhe     opcional: os exemplos, mostrados quando a linha abre
@@ -32,28 +33,32 @@
 // troque o noAr dela para true: o texto da vitrine se ajusta sozinho.
 const FERRAMENTAS = [
   {
-    titulo: 'Quanto cai na minha conta?',
+    titulo: 'Salário líquido',
+    apoio: 'Quanto sobra do salário CLT depois do INSS e do IR',
     url: 'https://tools.rascunhos.app/salario-liquido/',
     acao: 'Ver o salário líquido',
     texto: 'Do salário bruto ao que cai na conta: o desconto do INSS faixa por faixa e o do imposto de renda, já com a isenção até R$ 5 mil. Também mostra o 13º, as férias e o bruto que você precisa pedir.',
     noAr: true,
   },
   {
-    titulo: 'Quanto vou receber se sair do emprego?',
+    titulo: 'Rescisão e 13º',
+    apoio: 'Quanto você recebe ao sair do emprego e no 13º',
     url: 'https://tools.rascunhos.app/rescisao/',
     acao: 'Calcular a rescisão',
     texto: 'Demissão, pedido de demissão, acordo ou fim da experiência: quanto cai na conta, o prazo para a empresa pagar, o FGTS com a multa e o seguro-desemprego. E o 13º do ano.',
     noAr: true,
   },
   {
-    titulo: 'Vale mais CLT ou PJ?',
+    titulo: 'CLT x PJ',
+    apoio: 'Qual paga mais: carteira assinada ou PJ',
     url: 'https://tools.rascunhos.app/clt-x-pj/',
     acao: 'Fazer a conta',
     texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
     noAr: true,
   },
   {
-    titulo: 'Quanto custa ser MEI?',
+    titulo: 'MEI: DAS e limite',
+    apoio: 'Valor do boleto do mês e quanto falta para o limite',
     url: 'https://tools.rascunhos.app/mei/',
     acao: 'Ver o custo do MEI',
     texto: 'O DAS da sua atividade, quanto ainda dá para faturar no ano, com o limite proporcional, e o que acontece se passar. Os vencimentos vão para a sua agenda.',
@@ -314,31 +319,31 @@ export const apps = [
   },
   {
     id: 'ferramentas',
-    nome: 'Ferramentas',
+    nome: 'Calculadoras',
     url: 'https://tools.rascunhos.app',
     plataforma: 'web',
     cena: 'ferramentas',
     cor: '#8cc8ff',
     corTinta: '#07121e',
     legenda: 'Ilustração: a conta CLT x PJ da calculadora, em miniatura. Dá para digitar e levar a proposta para a calculadora.',
-    genero: 'Calculadoras de trabalho e dinheiro',
-    linha: 'Contas de trabalho e dinheiro, feitas no seu celular, sem cadastro.',
+    genero: 'Salário, rescisão, CLT x PJ e MEI',
+    linha: 'Contas de salário e trabalho com os valores de 2026, feitas no seu celular, sem cadastro.',
     resumo:
-      'Cada ferramenta responde a uma pergunta de quem trabalha, com uma resposta grande e a conta explicada em linguagem simples, com os valores de 2026. As contas rodam no seu navegador: sem cadastro, e os seus números não vão para nenhum servidor.',
+      'Cada calculadora faz uma conta de quem trabalha de carteira assinada, como PJ ou como MEI: mostra o resultado grande e explica a conta em linguagem simples, com os valores de 2026. As contas rodam no seu navegador: sem cadastro, e os seus números não vão para nenhum servidor.',
     nota:
       ferramentasEmBreve === FERRAMENTAS.length
         ? 'Em obra: as calculadoras abaixo estão sendo feitas e entram no ar uma a uma. Por enquanto, a página mostra o que vem.'
         : ferramentasEmBreve
           ? 'Em obra: as marcadas com "em breve" ainda não calculam e entram no ar logo.'
           : '',
-    botao: 'Ver todas as ferramentas',
-    atalhos: FERRAMENTAS.filter((f) => f.noAr).map((f) => ({ texto: f.titulo, url: f.url })),
+    botao: 'Ver todas as calculadoras',
+    atalhos: FERRAMENTAS.filter((f) => f.noAr).map((f) => ({ texto: f.titulo, apoio: f.apoio, url: f.url })),
     atalhosExtras: [
-      { texto: 'Ver todas as ferramentas', url: 'https://tools.rascunhos.app/' },
-      { texto: 'Tabelas de 2026: INSS e IR', url: 'https://tools.rascunhos.app/tabelas-2026/' },
+      { texto: 'Ver todas as calculadoras', url: 'https://tools.rascunhos.app/' },
+      { texto: 'Tabelas INSS e IR 2026', url: 'https://tools.rascunhos.app/tabelas-2026/' },
     ],
     detalhe: {
-      titulo: `${quantas(FERRAMENTAS.length)[0].toUpperCase()}${quantas(FERRAMENTAS.length).slice(1)} perguntas, uma resposta cada`,
+      titulo: `${quantas(FERRAMENTAS.length)[0].toUpperCase()}${quantas(FERRAMENTAS.length).slice(1)} calculadoras, com a conta explicada`,
       exemplos: FERRAMENTAS.map((f) =>
         f.noAr ? { titulo: f.titulo, texto: f.texto, url: f.url, acao: f.acao } : { titulo: f.titulo, texto: `Em breve. ${f.texto}` },
       ),
