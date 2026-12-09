@@ -28,6 +28,25 @@ function htmlExemplo(e, a) {
   return `<li><h4>${ir(e.titulo)}</h4><p>${e.texto} ${ir(`${e.acao || 'Abrir'} ${seta}`, ' class="exemplo-ir" tabindex="-1"')}</p></li>`;
 }
 
+// Atalhos no topo da linha aberta. Com atalhosVisiveis, os demais ficam escondidos atrás de
+// um botão "Mais N", para a linha caber no celular; os extras são links menores logo abaixo.
+function htmlAtalhos(a) {
+  if (!a.atalhos) return '';
+  const vis = a.atalhosVisiveis ?? a.atalhos.length;
+  const resto = a.atalhos.length - vis;
+  const itens = a.atalhos
+    .map((x, n) => `<li${n >= vis ? ' hidden' : ''}><a href="${x.url}" data-app="${a.id}">${x.texto} ${seta}</a></li>`)
+    .join('');
+  const mais =
+    resto > 0
+      ? `<li class="atalhos-mais"><button type="button">Mais ${resto} ferramentas</button></li>`
+      : '';
+  const extras = a.atalhosExtras
+    ? `<p class="atalhos-extras">${a.atalhosExtras.map((x) => `<a href="${x.url}" data-app="${a.id}">${x.texto} ${seta}</a>`).join('')}</p>`
+    : '';
+  return `<ul class="atalhos">${itens}${mais}</ul>${extras}`;
+}
+
 function htmlLinha(a, i) {
   if (!a) {
     return `
@@ -52,7 +71,7 @@ function htmlLinha(a, i) {
       </h2>
       <div class="painel" id="painel-${a.id}" role="region" aria-labelledby="botao-${a.id}" inert>
         <div class="painel-dentro">
-          ${a.atalhos ? `<ul class="atalhos">${a.atalhos.map((x) => `<li><a href="${x.url}" data-app="${a.id}">${x.texto} ${seta}</a></li>`).join('')}</ul>` : ''}
+          ${htmlAtalhos(a)}
           <div class="painel-cena"></div>
           <p class="painel-resumo">${a.resumo}</p>
           <a class="botao" href="${a.url}" data-app="${a.id}"${fora}><span>${a.botao}${aviso}</span> ${seta}</a>
@@ -233,6 +252,14 @@ function fecharLinha({ historia = true } = {}) {
 indice.addEventListener('click', (e) => {
   const b = e.target.closest('button.linha-cabeca');
   if (b) abrir(+b.closest('.linha').dataset.i);
+  // "Mais N": mostra os atalhos escondidos e leva o foco ao primeiro deles.
+  const mais = e.target.closest('.atalhos-mais');
+  if (mais) {
+    const ocultos = [...mais.parentElement.querySelectorAll('li[hidden]')];
+    ocultos.forEach((li) => li.removeAttribute('hidden'));
+    mais.remove();
+    ocultos[0]?.querySelector('a')?.focus();
+  }
 });
 // Com uma linha aberta, a janela fica com ela: passar por outra linha não troca a cena.
 const destacar = (e) => {

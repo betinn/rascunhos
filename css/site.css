@@ -531,6 +531,55 @@ button {
   border-color: var(--cor-app);
   background: color-mix(in srgb, var(--cor-app) 22%, transparent);
 }
+.atalhos li[hidden] {
+  display: none;
+}
+/* "Mais N": mesmo tamanho dos atalhos, mas tracejado, para não parecer mais um destino. */
+.atalhos-mais button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--cor-app) 70%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--texto-1);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+.atalhos-mais button:hover {
+  border-color: var(--cor-app);
+  background: color-mix(in srgb, var(--cor-app) 12%, transparent);
+}
+/* Extras: links de texto sob os atalhos (a página de todas as ferramentas, as tabelas). */
+.atalhos-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: -8px 0 18px;
+}
+.atalhos-extras a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--cor-app);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.atalhos-extras svg {
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--curva);
+}
+.atalhos-extras a:hover svg {
+  transform: translateX(4px);
+}
 
 /* ---- A janela: a app em destaque, viva ------------------------------------------- */
 .janela {
@@ -2221,9 +2270,18 @@ html:not(.js) .janela {
     gap: 8px;
     margin-top: 0;
   }
-  .atalhos a {
+  .atalhos a,
+  .atalhos-mais button {
     justify-content: space-between;
     width: 100%;
+  }
+  .atalhos-mais button {
+    text-align: left;
+  }
+  .atalhos-extras {
+    flex-direction: column;
+    gap: 0;
+    margin-top: -6px;
   }
   .botao {
     width: 100%;
