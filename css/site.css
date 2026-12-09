@@ -1959,6 +1959,10 @@ html:not(.js) .janela {
   background: #8cc8ff;
   color: #07121e;
 }
+.calc-ir b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
 .calc-ir span {
   transition: transform 0.3s var(--curva);
 }

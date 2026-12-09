@@ -1,14 +1,14 @@
 // Ferramentas: uma calculadora rabiscada faz uma conta CLT x PJ em miniatura. As teclas afundam e
 // voltam, cada dígito novo sobe para o lugar do velho, e só quando o número assenta as barras e a
 // resposta mudam. Sozinha, ela digita propostas de exemplo; quem toca nas teclas (ou digita no teclado do computador) assume a conta, e
-// o link "Fazer a minha conta" leva o número digitado para a calculadora de verdade.
+// o link "Levar R$ … para a calculadora" leva o número digitado para a calculadora de verdade.
 //
 // A conta é a mesma da calculadora de verdade (tools.rascunhos.app/clt-x-pj), com os padrões dela
 // (PJ no Simples, anexo III com fator R, 30 dias de folga sem receber, contador padrão), tirada de
 // clt-x-pj/conta.js do repositório tools em 2026-12-09:
 //   CLT: salário de R$ 6.000  →  contaClt(...).total = R$ 72.121 no ano (com 13º, férias e FGTS).
 //   PJ:  contaPj({ valor }).bolso nos pontos da tabela abaixo; entre eles, uma reta.
-// Assim, o número que a cena mostra é o mesmo que a pessoa vê ao tocar em "Fazer a minha conta".
+// Assim, com o mesmo salário CLT, a cena e a calculadora mostram o mesmo número.
 // Se a tabela fiscal do tools mudar, refaça estes números.
 
 const CLT_BRUTO = 6000;
@@ -33,7 +33,9 @@ const DEMO = ['9500', '5800', '12000', '7500'];
 const MAX_DIGITOS = 5;
 const ASSENTAR = 450; // ms entre a última tecla e a conta aparecer: o tempo de o número parar
 // A calculadora de verdade lê o fragmento: valores em reais, número simples (contrato da /clt-x-pj/).
-const minhaConta = (mes) => `https://tools.rascunhos.app/clt-x-pj/#clt=${CLT_BRUTO}${mes ? `&pj=${mes}` : ''}`;
+// Vai só o que a pessoa digitou: o salário CLT de exemplo fica aqui, e a calculadora pede o dela.
+const minhaConta = (mes) => `https://tools.rascunhos.app/clt-x-pj/${mes ? `#pj=${mes}` : ''}`;
+const levar = (mes) => (mes ? `Levar R$ ${mes.toLocaleString('pt-BR')} para a calculadora` : 'Abrir a calculadora');
 
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
 const SUBIDA = { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.08)', fill: 'both' };
@@ -106,7 +108,7 @@ export function cenaFerramentas(tela) {
         <div class="calc-barra" data-lado="pj"><span>PJ</span><b class="calc-trilho"><i></i><s class="calc-empate"></s></b><em class="calc-pj-ano"></em></div>
       </div>
       <p class="calc-veredito"><span class="calc-quem"></span> <span class="calc-dif-linha">R$ <span class="calc-dif"></span> mil a mais por ano</span></p>
-      <a class="calc-ir" href="${minhaConta(0)}" data-app="ferramentas" tabindex="-1">Fazer a minha conta <span>→</span></a>
+      <a class="calc-ir" href="${minhaConta(0)}" data-app="ferramentas" tabindex="-1"><b>${levar(0)}</b> <span>→</span></a>
       <div class="calc-teclado">
         ${TECLAS.map((t, k) => `<span class="calc-tecla" data-tecla="${t}" style="--torto:${((k * 37) % 7) - 3}deg">${t}</span>`).join('')}
       </div>
@@ -155,6 +157,7 @@ export function cenaFerramentas(tela) {
     const mes = +digitos || 0;
     pj(mes);
     ir.href = minhaConta(mes);
+    ir.firstElementChild.textContent = levar(mes);
     clearTimeout(espera);
     calc.classList.add('contando');
     if (conta) espera = setTimeout(contar, reduzido.matches ? 0 : ASSENTAR);

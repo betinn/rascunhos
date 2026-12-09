@@ -309,7 +309,7 @@ export const apps = [
     cena: 'ferramentas',
     cor: '#8cc8ff',
     corTinta: '#07121e',
-    legenda: 'Ilustração: a conta CLT x PJ da calculadora, em miniatura. Dá para digitar, e "Fazer a minha conta" leva o número para a calculadora.',
+    legenda: 'Ilustração: a conta CLT x PJ da calculadora, em miniatura. Dá para digitar e levar a proposta para a calculadora.',
     genero: 'Calculadoras de trabalho e dinheiro',
     linha: 'Contas de trabalho e dinheiro, feitas no seu celular, sem cadastro.',
     resumo:
