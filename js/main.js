@@ -21,6 +21,13 @@ const PROXIMO = { nome: 'Próximo rascunho', linha: 'Ainda sem nome. Quando sair
 const seta = '<svg viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
 const tipo = (a) => PLATAFORMA[a.plataforma] || a.plataforma;
 
+// Um exemplo com url leva direto ao lugar: o título vira link e o texto ganha a ação no fim.
+function htmlExemplo(e, a) {
+  if (!e.url) return `<li><h4>${e.titulo}</h4><p>${e.texto}</p></li>`;
+  const ir = (texto, classe = '') => `<a${classe} href="${e.url}" data-app="${a.id}">${texto}</a>`;
+  return `<li><h4>${ir(e.titulo)}</h4><p>${e.texto} ${ir(`${e.acao || 'Abrir'} ${seta}`, ' class="exemplo-ir" tabindex="-1"')}</p></li>`;
+}
+
 function htmlLinha(a, i) {
   if (!a) {
     return `
@@ -45,6 +52,7 @@ function htmlLinha(a, i) {
       </h2>
       <div class="painel" id="painel-${a.id}" role="region" aria-labelledby="botao-${a.id}" inert>
         <div class="painel-dentro">
+          ${a.atalhos ? `<ul class="atalhos">${a.atalhos.map((x) => `<li><a href="${x.url}" data-app="${a.id}">${x.texto} ${seta}</a></li>`).join('')}</ul>` : ''}
           <div class="painel-cena"></div>
           <p class="painel-resumo">${a.resumo}</p>
           <a class="botao" href="${a.url}" data-app="${a.id}"${fora}><span>${a.botao}${aviso}</span> ${seta}</a>
@@ -52,7 +60,7 @@ function htmlLinha(a, i) {
           ${
             d
               ? `<h3 class="painel-titulo">${d.titulo}</h3>
-                 <ul class="exemplos">${d.exemplos.map((e) => `<li><h4>${e.titulo}</h4><p>${e.texto}</p></li>`).join('')}</ul>`
+                 <ul class="exemplos">${d.exemplos.map((e) => htmlExemplo(e, a)).join('')}</ul>`
               : ''
           }
         </div>
@@ -159,7 +167,41 @@ function abrir(i, { rolar = true } = {}) {
   focar(i);
   history.replaceState(null, '', `#${l.app.id}`);
   // Espera a outra linha fechar para saber onde esta foi parar.
-  if (rolar) setTimeout(() => l.el.scrollIntoView({ block: 'start', behavior: reduzido.matches ? 'auto' : 'smooth' }), 380);
+  if (rolar) seguir(l.el);
+}
+
+/**
+ * Leva o título da linha aberta para o topo e o mantém lá enquanto a linha de cima fecha:
+ * a cada quadro, mede onde o título está e anda parte do caminho, até tudo assentar.
+ * Um toque, roda do mouse ou tecla de quem lê interrompe. Com movimento reduzido, pula direto.
+ */
+let seguindo = 0;
+function seguir(el) {
+  const id = ++seguindo;
+  const alvo = () => el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  if (reduzido.matches) {
+    requestAnimationFrame(() => requestAnimationFrame(() => id === seguindo && scrollBy(0, alvo())));
+    return;
+  }
+  const fim = performance.now() + 900; // a linha de cima leva 0,7 s para fechar
+  const eventos = ['wheel', 'touchstart', 'keydown'];
+  const soltar = () => eventos.forEach((ev) => removeEventListener(ev, parar));
+  const parar = () => {
+    if (id === seguindo) seguindo += 1;
+    soltar();
+  };
+  for (const ev of eventos) addEventListener(ev, parar, { passive: true });
+  let antes = NaN;
+  const passo = (agora) => {
+    if (id !== seguindo) return soltar();
+    const falta = alvo();
+    // Acabou quando o título chegou, ou quando a página não rola mais (fim da página).
+    if (agora >= fim && (Math.abs(falta) < 1 || scrollY === antes)) return parar();
+    antes = scrollY;
+    scrollBy(0, Math.abs(falta) < 1 ? falta : falta * 0.18);
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
 }
 
 function fecharLinha() {

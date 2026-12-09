@@ -469,13 +469,67 @@ button {
   line-height: 1.45;
   color: var(--texto-2);
 }
-.exemplos p a {
-  display: block;
+/* Exemplo que leva direto ao lugar: o título é link, e a ação fecha o texto. */
+.exemplos h4 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cor-app) 60%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.exemplos h4 a:hover {
+  color: var(--cor-app);
+}
+.exemplo-ir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: fit-content;
-  margin-top: 6px;
+  margin-top: 8px;
+  padding: 4px 0;
   color: var(--cor-app);
   font-weight: 600;
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+.exemplo-ir svg,
+.atalhos svg {
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--curva);
+}
+.exemplo-ir:hover svg,
+.atalhos a:hover svg {
+  transform: translateX(4px);
+}
+/* Atalhos: os links diretos, no topo da linha aberta (no celular, acima da cena). */
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.atalhos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--cor-app) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cor-app) 12%, transparent);
+  color: var(--texto-1);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s, border-color 0.25s;
+}
+.atalhos a:hover {
+  border-color: var(--cor-app);
+  background: color-mix(in srgb, var(--cor-app) 22%, transparent);
 }
 
 /* ---- A janela: a app em destaque, viva ------------------------------------------- */
@@ -1870,18 +1924,55 @@ html:not(.js) .janela {
   justify-content: space-between;
   gap: 10px;
 }
-.calc-site {
-  font: 0.78rem var(--mono);
-  color: rgb(243 241 236 / 0.7);
+.calc-topo {
+  justify-content: flex-start;
 }
-.calc-selo {
-  white-space: nowrap;
+.calc-exemplo {
   padding: 4px 11px;
-  border: 1px solid currentColor;
   border-radius: 999px 820px 999px 760px / 760px 999px 820px 999px;
-  font: 600 0.66rem var(--mono);
+  background: #8cc8ff;
+  color: #07121e;
+  font: 700 0.7rem var(--mono);
   letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.calc-site {
+  font-size: 0.82rem;
+  color: rgb(243 241 236 / 0.82);
+}
+/* O link para a conta de verdade, com o número que está no visor. */
+.calc-ir {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 8px;
+  margin-top: -4px;
+  padding: 6px 14px;
+  border: 1.5px solid #8cc8ff;
+  border-radius: 999px 820px 999px 760px / 760px 999px 820px 999px;
   color: #8cc8ff;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.calc-ir:hover {
+  background: #8cc8ff;
+  color: #07121e;
+}
+.calc-ir span {
+  transition: transform 0.3s var(--curva);
+}
+.calc-ir:hover span {
+  transform: translateX(4px);
+}
+/* Enquanto o número ainda anda, a resposta antiga fica apagada: nunca mostra conta que não bate. */
+.calc-veredito,
+.calc-pj-ano {
+  transition: opacity 0.2s;
+}
+.contando .calc-veredito,
+.contando .calc-pj-ano {
+  opacity: 0.3;
 }
 /* O visor: o valor da proposta em rodinhas. */
 .calc-visor {
@@ -1926,11 +2017,15 @@ html:not(.js) .janela {
 .roda {
   display: inline-flex;
 }
+/* Cada casa é uma janela de um dígito, com máscara: o dígito velho sai, o novo entra. */
 .roda-casa {
+  position: relative;
   display: inline-block;
   overflow: hidden;
   width: 0.62em;
-  height: 1.08em;
+  height: 1.12em;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
   transition: width 0.45s var(--curva);
 }
 .roda-casa.vazia,
@@ -1943,18 +2038,15 @@ html:not(.js) .janela {
   width: 0.26em;
   transition: width 0.45s var(--curva);
 }
-.roda-fita {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(calc(var(--pos, 0) * -1.08em));
-  transition: transform 0.7s var(--mola) var(--atraso, 0ms);
-}
-.roda-fita i {
+.roda-dig {
   display: block;
-  height: 1.08em;
-  font-style: normal;
-  line-height: 1.08;
+  height: 1.12em;
+  line-height: 1.12;
   text-align: center;
+}
+.roda-dig.saindo {
+  position: absolute;
+  inset: 0;
 }
 /* As barras: o ano de cada lado. A marca tracejada é onde o PJ empata. */
 .calc-barras {
@@ -2005,7 +2097,9 @@ html:not(.js) .janela {
 /* A resposta grande, que assenta no lugar quando muda de lado. */
 .calc-veredito {
   margin: 0;
-  font-size: min(5.4cqw, 4cqh, 1.4rem);
+  overflow: hidden;
+  white-space: nowrap; /* uma linha só: o teclado embaixo não pula enquanto se digita */
+  font-size: min(4.7cqw, 4cqh, 1.4rem);
   font-weight: 600;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
@@ -2105,6 +2199,11 @@ html:not(.js) .janela {
     border: 1px solid var(--fio);
     background: #0b0c10;
   }
+  /* A calculadora precisa de mais altura para as teclas terem tamanho de dedo. */
+  .painel-cena:has(.cena-ferramentas) {
+    aspect-ratio: 2 / 3;
+    max-height: 82vh;
+  }
   .painel-cena .tela {
     opacity: 1;
     visibility: visible;
@@ -2112,6 +2211,15 @@ html:not(.js) .janela {
   }
   .painel-resumo {
     font-size: 1.06rem;
+  }
+  .atalhos {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0;
+  }
+  .atalhos a {
+    justify-content: space-between;
+    width: 100%;
   }
   .botao {
     width: 100%;
