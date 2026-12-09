@@ -17,6 +17,8 @@
 // nota        opcional: um aviso curto, como requisitos
 // botao       texto do botão
 // atalhos     opcional: links diretos no topo da linha aberta, lista de { texto, url }
+// atalhosVisiveis  opcional: quantos atalhos aparecem; os outros ficam atrás de "Mais N"
+// atalhosExtras    opcional: links menores sob os atalhos, lista de { texto, url }
 // detalhe     opcional: os exemplos, mostrados quando a linha abre
 //   titulo    título dos exemplos
 //   exemplos  lista de { titulo, texto }. Com url, o título vira link, e o texto termina
@@ -30,10 +32,24 @@
 // troque o noAr dela para true: o texto da vitrine se ajusta sozinho.
 const FERRAMENTAS = [
   {
+    titulo: 'Quanto cai na minha conta?',
+    url: 'https://tools.rascunhos.app/salario-liquido/',
+    acao: 'Ver o salário líquido',
+    texto: 'Do salário bruto ao que cai na conta: o desconto do INSS faixa por faixa e o do imposto de renda, já com a isenção até R$ 5 mil. Também mostra o 13º, as férias e o bruto que você precisa pedir.',
+    noAr: true,
+  },
+  {
     titulo: 'Vale mais CLT ou PJ?',
     url: 'https://tools.rascunhos.app/clt-x-pj/',
     acao: 'Fazer a conta',
     texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
+    noAr: true,
+  },
+  {
+    titulo: 'Quanto vou receber se sair do emprego?',
+    url: 'https://tools.rascunhos.app/rescisao/',
+    acao: 'Calcular a rescisão',
+    texto: 'Demissão, pedido de demissão, acordo ou fim da experiência: quanto cai na conta, o prazo para a empresa pagar, o FGTS com a multa e o seguro-desemprego. E o 13º do ano.',
     noAr: true,
   },
   {
@@ -52,6 +68,8 @@ const FERRAMENTAS = [
   },
 ];
 const ferramentasEmBreve = FERRAMENTAS.filter((f) => !f.noAr).length;
+const porExtenso = ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
+const quantas = (n) => porExtenso[n] ?? String(n);
 
 export const apps = [
   {
@@ -313,17 +331,22 @@ export const apps = [
     genero: 'Calculadoras de trabalho e dinheiro',
     linha: 'Contas de trabalho e dinheiro, feitas no seu celular, sem cadastro.',
     resumo:
-      'Cada ferramenta responde a uma pergunta de quem trabalha, com uma resposta grande e a conta explicada em linguagem simples. As contas rodam no seu navegador: sem cadastro, e os seus números não vão para nenhum servidor.',
+      'Cada ferramenta responde a uma pergunta de quem trabalha, com uma resposta grande e a conta explicada em linguagem simples, com os valores de 2026. As contas rodam no seu navegador: sem cadastro, e os seus números não vão para nenhum servidor.',
     nota:
       ferramentasEmBreve === FERRAMENTAS.length
-        ? 'Em obra: as três calculadoras abaixo estão sendo feitas e entram no ar uma a uma. Por enquanto, a página mostra o que vem.'
+        ? 'Em obra: as calculadoras abaixo estão sendo feitas e entram no ar uma a uma. Por enquanto, a página mostra o que vem.'
         : ferramentasEmBreve
           ? 'Em obra: as marcadas com "em breve" ainda não calculam e entram no ar logo.'
           : '',
-    botao: 'Abrir as ferramentas',
+    botao: 'Ver todas as ferramentas',
     atalhos: FERRAMENTAS.filter((f) => f.noAr).map((f) => ({ texto: f.titulo, url: f.url })),
+    atalhosVisiveis: 3,
+    atalhosExtras: [
+      { texto: 'Ver todas as ferramentas', url: 'https://tools.rascunhos.app/' },
+      { texto: 'Tabelas de 2026: INSS e IR', url: 'https://tools.rascunhos.app/tabelas-2026/' },
+    ],
     detalhe: {
-      titulo: 'Três perguntas, uma resposta cada',
+      titulo: `${quantas(FERRAMENTAS.length)[0].toUpperCase()}${quantas(FERRAMENTAS.length).slice(1)} perguntas, uma resposta cada`,
       exemplos: FERRAMENTAS.map((f) =>
         f.noAr ? { titulo: f.titulo, texto: f.texto, url: f.url, acao: f.acao } : { titulo: f.titulo, texto: `Em breve. ${f.texto}` },
       ),
