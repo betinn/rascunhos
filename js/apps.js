@@ -39,13 +39,6 @@ const FERRAMENTAS = [
     noAr: true,
   },
   {
-    titulo: 'Vale mais CLT ou PJ?',
-    url: 'https://tools.rascunhos.app/clt-x-pj/',
-    acao: 'Fazer a conta',
-    texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
-    noAr: true,
-  },
-  {
     titulo: 'Quanto vou receber se sair do emprego?',
     url: 'https://tools.rascunhos.app/rescisao/',
     acao: 'Calcular a rescisão',
@@ -53,17 +46,17 @@ const FERRAMENTAS = [
     noAr: true,
   },
   {
+    titulo: 'Vale mais CLT ou PJ?',
+    url: 'https://tools.rascunhos.app/clt-x-pj/',
+    acao: 'Fazer a conta',
+    texto: 'Compara a proposta PJ com o salário CLT no ano inteiro, com 13º, férias, FGTS e impostos dos dois lados. Mostra o ponto de equilíbrio e quanto pedir.',
+    noAr: true,
+  },
+  {
     titulo: 'Quanto custa ser MEI?',
     url: 'https://tools.rascunhos.app/mei/',
     acao: 'Ver o custo do MEI',
     texto: 'O DAS da sua atividade, quanto ainda dá para faturar no ano, com o limite proporcional, e o que acontece se passar. Os vencimentos vão para a sua agenda.',
-    noAr: true,
-  },
-  {
-    titulo: 'Quanto cobrar pelo meu freela?',
-    url: 'https://tools.rascunhos.app/preco-de-freela/',
-    acao: 'Calcular o preço',
-    texto: 'Parte do que você quer que sobre no mês e devolve o preço da hora, do dia e do projeto, com imposto, custos, férias e as horas que ninguém paga. Também em dólar e euro.',
     noAr: true,
   },
 ];
@@ -340,7 +333,6 @@ export const apps = [
           : '',
     botao: 'Ver todas as ferramentas',
     atalhos: FERRAMENTAS.filter((f) => f.noAr).map((f) => ({ texto: f.titulo, url: f.url })),
-    atalhosVisiveis: 3,
     atalhosExtras: [
       { texto: 'Ver todas as ferramentas', url: 'https://tools.rascunhos.app/' },
       { texto: 'Tabelas de 2026: INSS e IR', url: 'https://tools.rascunhos.app/tabelas-2026/' },
