@@ -45,7 +45,7 @@ export function cenaFerramentas(tela) {
   tela.classList.add('cena-ferramentas');
   tela.innerHTML = `
     <div class="calc" aria-hidden="true">
-      <div class="calc-topo"><span class="calc-site">tools.rascunhos.app</span><span class="calc-selo">CLT x PJ</span></div>
+      <div class="calc-topo"><span class="calc-site">conta de exemplo</span><span class="calc-selo">CLT x PJ</span></div>
       <div class="calc-visor">
         <span class="calc-rotulo">Proposta PJ, por mês</span>
         <span class="calc-valor"><small>R$</small><span class="calc-pj"></span><b class="calc-cursor"></b></span>
@@ -112,7 +112,7 @@ export function cenaFerramentas(tela) {
   let demo = 0;
   let fila = [];
   let espera = 0.8;
-  let parada = 0; // segundos sem demo depois de um toque de verdade
+  let parada = 0; // segundos sem demo depois de um toque de verdade (20 s após o último)
   function proximaProposta() {
     const alvo = DEMO[demo++ % DEMO.length];
     fila = [...Array(digitos.length).fill(['⌫', 0.07]), ...alvo.split('').map((c) => [c, 0.22])];
@@ -123,7 +123,7 @@ export function cenaFerramentas(tela) {
     if (!el) return;
     e.preventDefault();
     if (parada <= 0) digitos = ''; // a pessoa começa do zero
-    parada = 6;
+    parada = 20;
     fila = [];
     apertar(el.dataset.tecla);
   });

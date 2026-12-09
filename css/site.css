@@ -1867,6 +1867,7 @@ html:not(.js) .janela {
   color: rgb(243 241 236 / 0.7);
 }
 .calc-selo {
+  white-space: nowrap;
   padding: 4px 11px;
   border: 1px solid currentColor;
   border-radius: 999px 820px 999px 760px / 760px 999px 820px 999px;
