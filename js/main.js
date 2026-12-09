@@ -153,10 +153,21 @@ function focar(i) {
   varredura.classList.add('varrendo');
 }
 
-function abrir(i, { rolar = true } = {}) {
+// O histórico: abrir uma linha com tudo fechado cria um passo (pushState), e o voltar do
+// navegador fecha a linha em vez de sair do site. Trocar de linha aberta só reescreve o passo.
+// historia = false: a mudança veio do próprio histórico (voltar, avançar, endereço com #id).
+const PASSO = { vitrine: true };
+const comPasso = () => history.state?.vitrine === true;
+let manterRolagem = null;
+
+function abrir(i, { rolar = true, historia = true } = {}) {
   const l = linhas[i];
   if (!l?.app) return;
-  if (aberta === i) return fecharLinha();
+  if (aberta === i) return fecharLinha({ historia });
+  if (historia) {
+    if (aberta === null && !comPasso()) history.pushState(PASSO, '', `#${l.app.id}`);
+    else history.replaceState(history.state, '', `#${l.app.id}`);
+  }
   aberta = i;
   linhas.forEach((x, k) => {
     x.el.classList.toggle('aberta', k === i);
@@ -165,7 +176,6 @@ function abrir(i, { rolar = true } = {}) {
   });
   raiz.classList.add('com-aberta');
   focar(i);
-  history.replaceState(null, '', `#${l.app.id}`);
   // Espera a outra linha fechar para saber onde esta foi parar.
   if (rolar) seguir(l.el);
 }
@@ -204,7 +214,7 @@ function seguir(el) {
   requestAnimationFrame(passo);
 }
 
-function fecharLinha() {
+function fecharLinha({ historia = true } = {}) {
   if (aberta === null) return;
   const l = linhas[aberta];
   aberta = null;
@@ -212,7 +222,12 @@ function fecharLinha() {
   l.botao.setAttribute('aria-expanded', 'false');
   l.painel.inert = true;
   raiz.classList.remove('com-aberta');
-  history.replaceState(null, '', location.pathname + location.search);
+  if (!historia) return;
+  // Se a linha abriu com um passo nosso, fechar desfaz o passo; senão, só limpa o endereço.
+  if (comPasso()) {
+    manterRolagem = scrollY; // o voltar restaura a rolagem antiga; quem fechou com o X fica onde está
+    history.back();
+  } else history.replaceState(null, '', location.pathname + location.search);
 }
 
 indice.addEventListener('click', (e) => {
@@ -233,9 +248,18 @@ addEventListener('keydown', (e) => {
     b.focus();
   }
 });
-addEventListener('hashchange', () => {
+// Voltar, avançar ou trocar o #id à mão: a página segue o endereço.
+addEventListener('popstate', () => {
+  if (manterRolagem !== null) {
+    const y = manterRolagem;
+    manterRolagem = null;
+    scrollTo(0, y);
+    requestAnimationFrame(() => scrollTo(0, y));
+  }
   const i = apps.findIndex((a) => a.id === location.hash.slice(1));
-  if (i >= 0 && i !== aberta) abrir(i);
+  if (i >= 0) {
+    if (i !== aberta) abrir(i, { historia: false });
+  } else fecharLinha({ historia: false });
 });
 
 // ---- Saídas: quantas pessoas seguem para cada app ----------------------------------
@@ -339,7 +363,7 @@ document.addEventListener('visibilitychange', () => (document.hidden ? (rodando 
 {
   // Abre na linha do endereço, se houver.
   const i = apps.findIndex((a) => a.id === location.hash.slice(1));
-  if (i >= 0) abrir(i, { rolar: !largo.matches });
+  if (i >= 0) abrir(i, { rolar: !largo.matches, historia: false });
   else focar(0);
 }
 aplicarPreferencia();
