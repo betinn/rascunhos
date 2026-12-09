@@ -24,6 +24,27 @@
 //     largura, altura  tamanho das imagens (todas iguais)
 //     pessoas   lista de { nome, original: { src, alt }, versoes: [{ nome, src, alt }] }.
 //               Com mais de uma pessoa, aparecem botões para trocar.
+// As calculadoras de tools.rascunhos.app. Quando uma entrar no ar (calculando de verdade),
+// troque o noAr dela para true: o texto da vitrine se ajusta sozinho.
+const FERRAMENTAS = [
+  {
+    titulo: 'Vale mais CLT ou PJ?',
+    texto: 'Compara a proposta PJ com o salário CLT no ano, com 13º, férias, FGTS e impostos dos dois lados.',
+    noAr: false,
+  },
+  {
+    titulo: 'Quanto custa ser MEI?',
+    texto: 'O DAS de cada mês, o limite do ano proporcional ao mês de abertura e o que muda se passar dele.',
+    noAr: false,
+  },
+  {
+    titulo: 'Quanto cobrar pelo meu freela?',
+    texto: 'Parte do que você quer no bolso e devolve o valor da hora, com impostos, custos e férias na conta.',
+    noAr: false,
+  },
+];
+const ferramentasEmBreve = FERRAMENTAS.filter((f) => !f.noAr).length;
+
 export const apps = [
   {
     id: 'glowup',
@@ -262,6 +283,31 @@ export const apps = [
           texto: 'Lê a agenda e sugere o que postar antes do horário vazio, com roteiro e legenda prontos para gravar.',
         },
       ],
+    },
+  },
+  {
+    id: 'ferramentas',
+    nome: 'Ferramentas',
+    url: 'https://tools.rascunhos.app',
+    plataforma: 'web',
+    cena: 'ferramentas',
+    cor: '#8cc8ff',
+    corTinta: '#07121e',
+    legenda: 'Ilustração: uma conta CLT x PJ em miniatura, com números de exemplo. Dá para apertar as teclas.',
+    genero: 'Calculadoras de trabalho e dinheiro',
+    linha: 'Contas de trabalho e dinheiro, feitas no seu celular, sem cadastro.',
+    resumo:
+      'Cada ferramenta responde a uma pergunta de quem trabalha, com uma resposta grande e a conta explicada em linguagem simples. As contas rodam no seu navegador: sem cadastro, e os seus números não vão para nenhum servidor.',
+    nota:
+      ferramentasEmBreve === FERRAMENTAS.length
+        ? 'Em obra: as três calculadoras abaixo estão sendo feitas e entram no ar uma a uma. Por enquanto, a página mostra o que vem.'
+        : ferramentasEmBreve
+          ? 'Em obra: as marcadas com "em breve" ainda não calculam e entram no ar logo.'
+          : '',
+    botao: 'Abrir as ferramentas',
+    detalhe: {
+      titulo: 'Três perguntas, uma resposta cada',
+      exemplos: FERRAMENTAS.map((f) => ({ titulo: f.titulo, texto: f.noAr ? f.texto : `Em breve. ${f.texto}` })),
     },
   },
 ];
