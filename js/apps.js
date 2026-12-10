@@ -349,4 +349,41 @@ export const apps = [
       ),
     },
   },
+  {
+    id: 'orcamento',
+    nome: 'Orçamento e recibo',
+    url: 'https://orcamento.rascunhos.app',
+    plataforma: 'web',
+    cena: 'orcamento',
+    cor: '#5fd6c4',
+    corTinta: '#04201c',
+    legenda: 'Ilustração: o orçamento se preenche e vira recibo quando é pago. Nomes e valores inventados.',
+    genero: 'Orçamento e recibo para MEI e autônomo',
+    linha: 'Orçamento com cara de empresa, feito no celular e pronto para mandar pelo WhatsApp.',
+    resumo:
+      'Você escreve o cliente e os itens, e o documento sai numerado, com total, validade e o QR Code do PIX no valor exato. Quando o cliente paga, um toque vira o orçamento em recibo. Sem cadastro: tudo fica no seu aparelho.',
+    nota: 'Grátis. Funciona sem internet depois da primeira visita e dá para instalar como app.',
+    botao: 'Fazer um orçamento',
+    detalhe: {
+      titulo: 'Do orçamento ao recibo, em um minuto',
+      exemplos: [
+        {
+          titulo: 'Imagem ou PDF',
+          texto: 'O documento sai como imagem, para mandar na conversa, ou como PDF, para quem pede arquivo.',
+        },
+        {
+          titulo: 'PIX no valor certo',
+          texto: 'Com a sua chave cadastrada, o orçamento leva o QR Code e o copia e cola com o total.',
+        },
+        {
+          titulo: 'Recibo num toque',
+          texto: 'Marcou como pago, o recibo sai com o valor por extenso e a linha de assinatura.',
+        },
+        {
+          titulo: 'Seus dados são seus',
+          texto: 'Nada vai para servidor. Dá para exportar uma cópia de tudo e importar em outro aparelho.',
+        },
+      ],
+    },
+  },
 ];
