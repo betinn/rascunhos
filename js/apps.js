@@ -219,6 +219,43 @@ export const apps = [
     },
   },
   {
+    id: 'marecega',
+    nome: 'Maré Cega',
+    url: 'https://marecega.rascunhos.app',
+    plataforma: 'web',
+    cena: 'marecega',
+    cor: '#a682ff',
+    corTinta: '#140a2e',
+    legenda: 'Ilustração: os tiros caem no mar e, de vez em quando, um navio vai ao fundo.',
+    genero: 'Batalha naval com cartas',
+    linha: 'Batalha naval à noite, num mar que brilha, com cartas de poder.',
+    resumo:
+      'Cada lado esconde cinco navios num mar de 10 × 10 e leva para a batalha três das doze cartas de poder. Dá para jogar contra a Maré, a adversária do computador, ou num duelo de duas pessoas, por link.',
+    nota: 'Roda no navegador, no celular ou no computador, sem cadastro.',
+    botao: 'Jogar no navegador',
+    detalhe: {
+      titulo: 'Atire no escuro e escolha as cartas',
+      exemplos: [
+        {
+          titulo: 'Frota escondida',
+          texto: 'São cinco navios de cada lado, num mar de 10 × 10. Você não vê os do outro: atira e descobre.',
+        },
+        {
+          titulo: 'Cartas de poder',
+          texto: 'São doze, de ataque, defesa, informação e maré. Cada lado escolhe três, no máximo uma de cada tipo.',
+        },
+        {
+          titulo: 'Contra a Maré',
+          texto: 'A adversária do computador, em três níveis.',
+        },
+        {
+          titulo: 'Duelo por link',
+          texto: 'Duas pessoas na mesma batalha: uma manda o link, a outra entra.',
+        },
+      ],
+    },
+  },
+  {
     id: 'gdsb',
     nome: 'GDSB',
     url: 'https://play.google.com/store/apps/details?id=gdsb.app',
