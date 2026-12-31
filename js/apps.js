@@ -256,6 +256,51 @@ export const apps = [
     },
   },
   {
+    id: 'bocaaboca',
+    nome: 'Boca a Boca',
+    url: 'https://bocaaboca.rascunhos.app',
+    plataforma: 'web',
+    cena: 'bocaaboca',
+    cor: '#ffe14a',
+    corTinta: '#2a0b1e',
+    legenda: 'Ilustração: cada boca fala um pedaço da frase, fora de ordem, e a fita emenda tudo.',
+    genero: 'Jogo de festa com a voz',
+    linha: 'Uma frase absurda, gravada em pedaços por pessoas diferentes.',
+    resumo:
+      'A frase é cortada no meio das palavras. Cada pessoa grava o seu pedaço, num tom sorteado, sem saber o resto. Depois a fita toca tudo emendado e todo mundo tenta adivinhar o que foi dito.',
+    nota: 'De 3 a 8 pessoas, cada uma no seu celular, sem cadastro. Precisa do microfone.',
+    botao: 'Jogar no navegador',
+    detalhe: {
+      titulo: 'Grave, ouça a fita e adivinhe',
+      exemplos: [
+        {
+          titulo: 'Sala por link',
+          texto: 'Uma pessoa cria a sala e manda o link. As outras entram com um nome.',
+        },
+        {
+          titulo: 'Pedaços e tons',
+          texto: 'Cada pedaço tem uns dois segundos e é lido num tom sorteado, como sussurrando ou narrador de futebol.',
+        },
+        {
+          titulo: 'Palpite e voto',
+          texto: 'Cada palavra certa vale um ponto. No fim, todos votam na fita mais engraçada.',
+        },
+        {
+          titulo: 'Um celular só',
+          texto: 'Também dá para jogar passando um aparelho de mão em mão.',
+        },
+        {
+          titulo: 'Dois visuais',
+          texto: 'Rádio ou Bocão, cada um em claro e escuro.',
+        },
+        {
+          titulo: 'Áudio que some',
+          texto: 'As gravações ficam só na memória e são apagadas quando a partida acaba.',
+        },
+      ],
+    },
+  },
+  {
     id: 'gdsb',
     nome: 'GDSB',
     url: 'https://play.google.com/store/apps/details?id=gdsb.app',
