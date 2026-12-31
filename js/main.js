@@ -4,13 +4,14 @@ import { cenaGlowup } from './cenas/glowup.js';
 import { cenaGdsb } from './cenas/gdsb.js';
 import { cenaSnake } from './cenas/snakevs.js';
 import { cenaMareCega } from './cenas/marecega.js';
+import { cenaBocaABoca } from './cenas/bocaaboca.js';
 import { cenaElo } from './cenas/elo.js';
 import { cenaFerramentas } from './cenas/ferramentas.js';
 import { cenaOrcamento } from './cenas/orcamento.js';
 import { cenaRabisco } from './cenas/rabisco.js';
 
 // As cenas vivas, pelo nome usado em apps.js. Sem cena própria, a app usa o rabisco.
-const CENAS = { reino: cenaReino, glowup: cenaGlowup, gdsb: cenaGdsb, snakevs: cenaSnake, marecega: cenaMareCega, elo: cenaElo, ferramentas: cenaFerramentas, orcamento: cenaOrcamento, rabisco: cenaRabisco };
+const CENAS = { reino: cenaReino, glowup: cenaGlowup, gdsb: cenaGdsb, snakevs: cenaSnake, marecega: cenaMareCega, bocaaboca: cenaBocaABoca, elo: cenaElo, ferramentas: cenaFerramentas, orcamento: cenaOrcamento, rabisco: cenaRabisco };
 
 const raiz = document.documentElement;
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
